@@ -1,0 +1,32 @@
+# Secrets & environment files
+.env
+.env.local
+frontend/.env
+frontend/.env.local
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Competition dataset (exclude from public Git; obtain from India AI Open Round 2 portal)
+twiggy_genie_v1/
+twiggy_genie_v1.zip
+
+# OS / Logs
+*.log
+.DS_Store
+Thumbs.db
