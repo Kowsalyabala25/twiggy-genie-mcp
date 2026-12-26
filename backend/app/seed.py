@@ -30,14 +30,11 @@ def seed_database(db: Session, dataset_dir: Path | None = None) -> dict[str, int
     restaurants_path = base / "restaurants.json"
     dishes_path = base / "dishes.json"
 
-    if not restaurants_path.exists() or not dishes_path.exists():
-        raise FileNotFoundError(
-            f"Dataset files not found in {base}. Expected restaurants.json and dishes.json."
-        )
-
     existing_rest_count = db.query(Restaurant).count()
     existing_dish_count = db.query(Dish).count()
 
+    # Check DB counts before requiring local JSON files so pre-seeded production DBs
+    # (e.g., Neon PostgreSQL) boot cleanly even when twiggy_genie_v1/ is not in the deploy image.
     if existing_rest_count == 120 and existing_dish_count == 3000:
         return {
             "restaurants_inserted": 0,
@@ -45,6 +42,11 @@ def seed_database(db: Session, dataset_dir: Path | None = None) -> dict[str, int
             "restaurants_total": existing_rest_count,
             "dishes_total": existing_dish_count,
         }
+
+    if not restaurants_path.exists() or not dishes_path.exists():
+        raise FileNotFoundError(
+            f"Dataset files not found in {base}. Expected restaurants.json and dishes.json."
+        )
 
     with restaurants_path.open("r", encoding="utf-8") as f:
         restaurants_data = json.load(f)

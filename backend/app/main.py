@@ -34,6 +34,11 @@ def create_app() -> FastAPI:
         try:
             stats = seed_database(db)
             logger.info("Startup dataset check: %s", stats)
+        except FileNotFoundError as exc:
+            logger.warning(
+                "Startup dataset seeding skipped (%s). Ensure external PostgreSQL is pre-seeded before serving requests.",
+                exc,
+            )
         finally:
             db.close()
 

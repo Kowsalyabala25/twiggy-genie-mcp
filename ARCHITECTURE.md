@@ -82,8 +82,8 @@ backend/
 ## 3. Database Compatibility & Production Deployment (Render + Vercel)
 
 - Uses SQLAlchemy 2.0 ORM with standard column types (`String`, `Integer`, `Float`, `Boolean`, `DateTime`, `Text`, and `JSON`) that work identically on SQLite (`sqlite:///./twiggy_genie.db`) and PostgreSQL.
-- [`backend/app/database.py`](backend/app/database.py) normalizes `postgres://` and `postgresql://` connection strings (such as Render Managed PostgreSQL) to `postgresql+psycopg2://`.
-- Startup lifespan creates tables idempotently and seeds all `120` restaurants and `3,000` dishes (also runnable via `python -m app.seed`).
+- [`backend/app/database.py`](backend/app/database.py) normalizes `postgres://` and `postgresql://` connection strings (e.g., Neon PostgreSQL) to `postgresql+psycopg2://`, enforces `sslmode=require` for non-local hosts when absent, and sets `pool_recycle=300` with `pool_pre_ping=True` for serverless cold-wake resilience.
+- Startup lifespan creates tables idempotently and verifies seeded counts (`120` restaurants, `3,000` dishes) before requiring local dataset files, so pre-seeded Neon PostgreSQL databases boot cleanly on Render even when `twiggy_genie_v1/` is not committed to GitHub (`PYTHONPATH=backend python -m app.seed`).
 - CORS exposes `mcp-session-id` (`expose_headers=["mcp-session-id"]`) for remote browser-based MCP Inspector sessions.
 - Preserves original string primary keys:
   - `restaurants.id`: `String(16)` (`R001` – `R120`)

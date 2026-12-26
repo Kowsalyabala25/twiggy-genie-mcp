@@ -174,7 +174,7 @@ Executed all `40 / 40` scenarios from [`twiggy_genie_v1/intents.json`](twiggy_ge
 ## 9. MCP Inspector & Deployment
 
 - **MCP Inspector Verification**: All 8 exact MCP tools (`search_restaurants`, `get_menu`, `add_to_cart`, `view_cart`, `preview_order`, `place_order`, `track_order`, `cancel_order`), Bearer auth rejection (`401`), `--strict` schema checks, and invalid/wrong-user/reused/expired confirmation ID rejections passed via `@modelcontextprotocol/inspector --cli`. See [`docs/MCP_TEST_REPORT.md`](docs/MCP_TEST_REPORT.md).
-- **Render + Vercel Deployment**: Blueprint [`render.yaml`](render.yaml), [`frontend/vercel.json`](frontend/vercel.json), PostgreSQL URL normalization (`postgres://` → `postgresql+psycopg2://`), and step-by-step instructions are documented in [`docs/DEPLOYMENT_CHECKLIST.md`](docs/DEPLOYMENT_CHECKLIST.md).
+- **Render + Neon PostgreSQL + Vercel Deployment**: Blueprint [`render.yaml`](render.yaml) (using external Neon PostgreSQL via `DATABASE_URL` `sync: false`), [`frontend/vercel.json`](frontend/vercel.json), Neon SSL normalization (`postgres://` → `postgresql+psycopg2://` + `sslmode=require`), and remote seeding instructions are documented in [`docs/DEPLOYMENT_CHECKLIST.md`](docs/DEPLOYMENT_CHECKLIST.md).
 
 ---
 
